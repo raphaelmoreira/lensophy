@@ -385,6 +385,19 @@ references:
   isSpec: "True"
   fullName: Lensophy.Resource.Shared.AnalyseTheMessage
   nameWithType: Shared.AnalyseTheMessage
+- uid: Lensophy.Resource.Shared.AristotleVirtue
+  name: AristotleVirtue
+  href: api/Lensophy.Resource.Shared.html#Lensophy_Resource_Shared_AristotleVirtue
+  commentId: P:Lensophy.Resource.Shared.AristotleVirtue
+  fullName: Lensophy.Resource.Shared.AristotleVirtue
+  nameWithType: Shared.AristotleVirtue
+- uid: Lensophy.Resource.Shared.AristotleVirtue*
+  name: AristotleVirtue
+  href: api/Lensophy.Resource.Shared.html#Lensophy_Resource_Shared_AristotleVirtue_
+  commentId: Overload:Lensophy.Resource.Shared.AristotleVirtue
+  isSpec: "True"
+  fullName: Lensophy.Resource.Shared.AristotleVirtue
+  nameWithType: Shared.AristotleVirtue
 - uid: Lensophy.Resource.Shared.BuddhaVirtue
   name: BuddhaVirtue
   href: api/Lensophy.Resource.Shared.html#Lensophy_Resource_Shared_BuddhaVirtue

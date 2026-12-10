@@ -21,6 +21,9 @@
     <data name="AnalyseTheMessage" xml:space="preserve">
         <value>Analyze the message: `{0}`.</value>
     </data>
+    <data name="AristotleVirtue" xml:space="preserve">
+        <value>Aristotle's Virtue Ethics: use practical wisdom to find the mean between excess and deficiency in each situation. Express disagreement with courage and restraint, neither attacking the person nor avoiding the issue. Check that conclusions follow from their premises and choose words that help everyone involved flourish.</value>
+    </data>
     <data name="BuddhaVirtue" xml:space="preserve">
         <value>The straight word of Buddha: represents the importance of practicing honest, truthful, and benevolent communication that benefits both the speaker and the listener. Avoid speaking ill or harming someone's reputation. Do not use rude language, insults, or words that may hurt or inflict emotional suffering.</value>
     </data>
@@ -31,7 +34,7 @@
         <value>Considering the following context: `{0}`.</value>
     </data>
     <data name="ConsideringFollowingVirtues" xml:space="preserve">
-        <value>Considering the following virtues: the triple filter of Socrates, the righteous word of Buddha and the trustworthy disciple of Confucius</value>
+        <value>Considering the following virtues: the triple filter of Socrates, the righteous word of Buddha, the trustworthy disciple of Confucius and the virtue ethics of Aristotle</value>
     </data>
     <data name="DoNotExceedMaxTokens" xml:space="preserve">
         <value>Develop the answer without exceeding the limit of `{0}` tokens from the Api.</value>

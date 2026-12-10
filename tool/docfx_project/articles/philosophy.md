@@ -30,3 +30,10 @@ Within the teachings, we should be someone who:
 - <ins>Demonstrates loyalty</ins>: Is loyal to their commitments, relationships, and responsibilities, showing fidelity to people and values they consider important.
 - <ins>Maintains trust</ins>: Can be trusted to keep promises and hold secrets when necessary.
 - <ins>Pursues moral virtue</ins>: Strives for continuous improvement and the cultivation of virtues such as compassion, honesty, and respect.
+
+## Aristotle's Virtue Ethics
+Aristotle's virtue ethics focuses on cultivating good character through practice and using practical wisdom to judge what each situation calls for. In conversation, this means disagreeing frankly without attacking the other person or avoiding the issue.
+
+- <ins>Golden mean</ins>: Find the appropriate response between excess and deficiency. The mean depends on the situation; it is not an arithmetic midpoint.
+- <ins>Logical reasoning</ins>: Check, as in a syllogism, that the conclusion follows from the premises. Make the reasons for disagreement clear without adding unsupported claims.
+- <ins>Purpose (telos)</ins>: Choose words that serve a constructive purpose and help those involved flourish.

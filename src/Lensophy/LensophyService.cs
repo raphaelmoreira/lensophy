@@ -45,8 +45,9 @@ public sealed class LensophyService
     /// <summary>
     /// Analyze content based on the philosophical directives of
     /// <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#socratess-triple-filter">Socrates</a>,
-    /// <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#buddhas-right-speech">Siddhartha Gautama</a> and
-    /// <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#confuciuss-trusted-disciple">Confucius.</a>
+    /// <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#buddhas-right-speech">Siddhartha Gautama</a>,
+    /// <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#confuciuss-trusted-disciple">Confucius</a> and
+    /// <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#aristotles-virtue-ethics">Aristotle</a>.
     /// </summary>
     /// <param name="contentAnalyse">The content to be analyzed.</param>
     /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive
@@ -84,7 +85,7 @@ public sealed class LensophyService
     }
     
     /// <summary>
-    /// Check if the content is harmful, based on the philosophical guidelines of Socrates, Siddhartha Gautama, and Confucius.
+    /// Check if the content is harmful using the moderation endpoint.
     /// </summary>
     /// <param name="contentAnalyse">The content to be analyzed.</param>
     /// <returns>Returns <c>true</c> if the content is considered harmful. Otherwise, <c>false</c>.</returns>

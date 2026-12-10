@@ -69,6 +69,15 @@ namespace Lensophy.Resource {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Aristotle&apos;s Virtue Ethics: use practical wisdom to find the mean between excess and deficiency in each situation. Express disagreement with courage and restraint, neither attacking the person nor avoiding the issue. Check that conclusions follow from their premises and choose words that help everyone involved flourish..
+        /// </summary>
+        public static string AristotleVirtue {
+            get {
+                return ResourceManager.GetString("AristotleVirtue", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The straight word of Buddha: represents the importance of practicing honest, truthful, and benevolent communication that benefits both the speaker and the listener. Avoid speaking ill or harming someone&apos;s reputation. Do not use rude language, insults, or words that may hurt or inflict emotional suffering..
         /// </summary>
         public static string BuddhaVirtue {
@@ -96,7 +105,7 @@ namespace Lensophy.Resource {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Considering the following virtues: the triple filter of Socrates, the righteous word of Buddha and the trustworthy disciple of Confucius.
+        ///   Looks up a localized string similar to Considering the following virtues: the triple filter of Socrates, the righteous word of Buddha, the trustworthy disciple of Confucius and the virtue ethics of Aristotle.
         /// </summary>
         public static string ConsideringFollowingVirtues {
             get {

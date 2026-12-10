@@ -14,6 +14,9 @@
     <data name="AnalyseTheMessage" xml:space="preserve">
         <value>Analise a mensagem: `{0}`.</value>
     </data>
+    <data name="AristotleVirtue" xml:space="preserve">
+        <value>Ética das virtudes de Aristóteles: use a sabedoria prática para encontrar o justo meio entre o excesso e a falta em cada situação. Expresse a discordância com coragem e moderação, sem atacar a pessoa nem evitar a questão. Verifique se as conclusões decorrem das premissas e escolha palavras que favoreçam o florescimento de todos os envolvidos.</value>
+    </data>
     <data name="BuddhaVirtue" xml:space="preserve">
         <value>A reta palavra de Buda: representa a importância de praticar a comunicação honesta, verdadeira e benevolente, que beneficie tanto quem fala quanto quem ouve. Evite falar mal ou prejudicar a reputação de alguém. Não use linguagem grosseira, insultos ou palavras que possam magoar ou infligir sofrimento emocional.</value>
     </data>
