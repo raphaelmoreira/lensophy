@@ -8,7 +8,7 @@ An [OpenAI account](https://platform.openai.com/signup) is required to use it
 Installing the package with the last version.
 
 ```ps
-dotnet add package Lensophy --version 1.1.0
+dotnet add package Lensophy --version 2.0.0
 ```
 
 In your `appSettings.json`, add the following configuration:
