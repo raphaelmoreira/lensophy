@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace Lensophy.Extension;
 
 internal static class ContentAnalyseExtension
@@ -9,12 +11,11 @@ internal static class ContentAnalyseExtension
     /// <returns>Prepare a properly suitable prompt.</returns>
     internal static string ToPreparedPrompt(this ContentAnalyse contentAnalyse)
     {
+        var virtues = string.Join(" ", PhilosopherCatalog.Entries.Select(entry =>
+            Resource.Shared.ResourceManager.GetString(entry.ResourceKey, Resource.Shared.Culture)));
         var preparedPrompt = $"{string.Format(Resource.Shared.AnalyseTheMessage, contentAnalyse.Message)} " +
                              $"{Resource.Shared.ConsideringFollowingVirtues} " +
-                             $"{Resource.Shared.SocratesVirtue} " +
-                             $"{Resource.Shared.BuddhaVirtue} " +
-                             $"{Resource.Shared.ConfuciusVirtue} " +
-                             $"{Resource.Shared.AristotleVirtue} " +
+                             $"{virtues} " +
                              $"{Resource.Shared.SaitamaVirtue} " +
                              $"{Resource.Shared.RewriteMessage} " +
                              $"{string.Format(Resource.Shared.DoNotExceedMaxTokens, OpenAiConstant.MaxTokens)}";
