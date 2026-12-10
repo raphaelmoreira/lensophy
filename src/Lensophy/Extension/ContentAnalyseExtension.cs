@@ -8,13 +8,18 @@ internal static class ContentAnalyseExtension
     /// The prompt is generated around a series of preparations, ranging from context to philosophical teachings.
     /// </summary>
     /// <param name="contentAnalyse">The content to be analyzed.</param>
+    /// <param name="philosophers">The approaches to include in the prompt.</param>
     /// <returns>Prepare a properly suitable prompt.</returns>
-    internal static string ToPreparedPrompt(this ContentAnalyse contentAnalyse)
+    internal static string ToPreparedPrompt(this ContentAnalyse contentAnalyse, Philosopher philosophers = Philosopher.All)
     {
-        var virtues = string.Join(" ", PhilosopherCatalog.Entries.Select(entry =>
-            Resource.Shared.ResourceManager.GetString(entry.ResourceKey, Resource.Shared.Culture)));
+        var virtues = string.Join(" ", PhilosopherCatalog.Entries
+            .Where(entry => (philosophers & entry.Philosopher) != 0)
+            .Select(entry => Resource.Shared.ResourceManager.GetString(entry.ResourceKey, Resource.Shared.Culture)));
+        var introduction = philosophers == Philosopher.All
+            ? Resource.Shared.ConsideringFollowingVirtues
+            : Resource.Shared.ResourceManager.GetString("ConsideringSelectedVirtues", Resource.Shared.Culture);
         var preparedPrompt = $"{string.Format(Resource.Shared.AnalyseTheMessage, contentAnalyse.Message)} " +
-                             $"{Resource.Shared.ConsideringFollowingVirtues} " +
+                             $"{introduction} " +
                              $"{virtues} " +
                              $"{Resource.Shared.SaitamaVirtue} " +
                              $"{Resource.Shared.RewriteMessage} " +

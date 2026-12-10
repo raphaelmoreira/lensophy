@@ -36,6 +36,9 @@
     <data name="ConsideringFollowingVirtues" xml:space="preserve">
         <value>Considering the following virtues: the triple filter of Socrates, the righteous word of Buddha, the trustworthy disciple of Confucius and the virtue ethics of Aristotle</value>
     </data>
+    <data name="ConsideringSelectedVirtues" xml:space="preserve">
+        <value>Considering the following virtues:</value>
+    </data>
     <data name="DoNotExceedMaxTokens" xml:space="preserve">
         <value>Develop the answer without exceeding the limit of `{0}` tokens from the Api.</value>
     </data>

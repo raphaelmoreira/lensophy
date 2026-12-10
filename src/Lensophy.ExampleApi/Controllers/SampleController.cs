@@ -12,10 +12,16 @@ public class SampleController : ControllerBase
     public SampleController(LensophyService lensophyService) => _lensophyService = lensophyService;
 
     [HttpPost(Name = "Analyse")]
-    public async Task<ContentAnalysed> Analyse([FromBody]ContentAnalyse contentToAnalyse, CancellationToken cancellationToken)
+    public async Task<ActionResult<ContentAnalysed>> Analyse([FromBody]ContentAnalyse contentToAnalyse, CancellationToken cancellationToken)
     {
-        var contentAnalysed = 
-            await _lensophyService.AnalyseAsync(contentToAnalyse, cancellationToken);
-        return contentAnalysed;
+        try
+        {
+            return await _lensophyService.AnalyseAsync(contentToAnalyse, cancellationToken);
+        }
+        catch (ArgumentException exception) when (exception.ParamName == nameof(ContentAnalyse.Philosophers))
+        {
+            ModelState.AddModelError(nameof(ContentAnalyse.Philosophers), exception.Message);
+            return ValidationProblem(ModelState);
+        }
     }
 }

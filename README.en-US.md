@@ -27,6 +27,19 @@ The example above is merely illustrative, acting as a suggestion for use. There 
 # Concept
 The principles guiding the API draw on Socrates's "Triple Filter," Buddha's "Right Speech," Confucius's "Trusted Disciple," and Aristotle's "Virtue Ethics." You can read more about this in [The Philosophy](https://raphaelmoreira.github.io/lensophy/articles/philosophy.html).
 
+## Choosing philosophers
+
+Since version 2.1.0, all four philosophers are still enabled by default. To use a subset for the application:
+
+```csharp
+builder.Services.AddLensophy(secret, options =>
+    options.Philosophers = Philosopher.Socrates | Philosopher.Aristotle);
+```
+
+To override that default for a message, use `new ContentAnalyse(message, context) { Philosophers = Philosopher.Buddha }`.
+`null` keeps the application default; `Philosopher.All` selects all four. `Philosopher.None` and unknown flags are rejected.
+The selection affects rewriting, not moderation.
+
 # Why waste time on this?
 Remind people that, even physically distant from the interlocutor, respect must be maintained. Check the [Sui Generis](https://raphaelmoreira.github.io/lensophy/articles/sui-generis.html), if you wanna read more about it.
 
