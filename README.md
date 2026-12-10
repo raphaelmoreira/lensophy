@@ -24,7 +24,7 @@ Esta API fornece aos desenvolvedores a capacidade de aprimorar seu sistema de co
 O exemplo acima é meramente ilustrativo e atua como uma sugestão de uso. Não há interfaces ou fluxo de experiência do usuário. Isso deve ser feito pelo desenvolvedor. Lensophy apenas retorna um objeto com a mensagem sugerida após a análise.
 
 # Conceito
-Os princípios que guiam a API consideram "O Triplo Filtro" de Sócrates, "O Discurso Correto" de Buda e as abordagens do "Discípulo Confiável de Confúcio". Você pode saber mais sobre isso em [A Filosofia](https://raphaelmoreira.github.io/lensophy/articles/philosophy.html).
+Os princípios que guiam a API consideram o "Triplo Filtro" de Sócrates, o "Discurso Correto" de Buda, o "Discípulo Confiável" de Confúcio e a "Ética das Virtudes" de Aristóteles. Você pode saber mais sobre isso em [A Filosofia](https://raphaelmoreira.github.io/lensophy/articles/philosophy.html).
 
 # Pra quê gastar tempo com isso?
 Lembrar às pessoas que, mesmo fisicamente distantes do interlocutor, o respeito deve ser mantido. Confira [Sui Generis](https://raphaelmoreira.github.io/lensophy/articles/sui-generis.html) se desejar ler mais sobre o assunto.

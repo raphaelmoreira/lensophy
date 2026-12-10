@@ -252,8 +252,9 @@
             <summary>
             Analyze content based on the philosophical directives of
             <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#socratess-triple-filter">Socrates</a>,
-            <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#buddhas-right-speech">Siddhartha Gautama</a> and
-            <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#confuciuss-trusted-disciple">Confucius.</a>
+            <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#buddhas-right-speech">Siddhartha Gautama</a>,
+            <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#confuciuss-trusted-disciple">Confucius</a> and
+            <a href="https://raphaelmoreira.github.io/lensophy/articles/philosophy.html#aristotles-virtue-ethics">Aristotle</a>.
             </summary>
             <param name="contentAnalyse">The content to be analyzed.</param>
             <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive
@@ -264,7 +265,7 @@
         </member>
         <member name="M:Lensophy.LensophyService.IsHarmful(Lensophy.Dto.ContentAnalyse)">
             <summary>
-            Check if the content is harmful, based on the philosophical guidelines of Socrates, Siddhartha Gautama, and Confucius.
+            Check if the content is harmful using the moderation endpoint.
             </summary>
             <param name="contentAnalyse">The content to be analyzed.</param>
             <returns>Returns <c>true</c> if the content is considered harmful. Otherwise, <c>false</c>.</returns>
@@ -298,6 +299,11 @@
               Looks up a localized string similar to Analyze the message: `{0}`..
             </summary>
         </member>
+        <member name="P:Lensophy.Resource.Shared.AristotleVirtue">
+            <summary>
+              Looks up a localized string similar to Aristotle&apos;s Virtue Ethics: use practical wisdom to find the mean between excess and deficiency in each situation. Express disagreement with courage and restraint, neither attacking the person nor avoiding the issue. Check that conclusions follow from their premises and choose words that help everyone involved flourish..
+            </summary>
+        </member>
         <member name="P:Lensophy.Resource.Shared.BuddhaVirtue">
             <summary>
               Looks up a localized string similar to The straight word of Buddha: represents the importance of practicing honest, truthful, and benevolent communication that benefits both the speaker and the listener. Avoid speaking ill or harming someone&apos;s reputation. Do not use rude language, insults, or words that may hurt or inflict emotional suffering..
@@ -315,7 +321,7 @@
         </member>
         <member name="P:Lensophy.Resource.Shared.ConsideringFollowingVirtues">
             <summary>
-              Looks up a localized string similar to Considering the following virtues: the triple filter of Socrates, the righteous word of Buddha and the trustworthy disciple of Confucius.
+              Looks up a localized string similar to Considering the following virtues: the triple filter of Socrates, the righteous word of Buddha, the trustworthy disciple of Confucius and the virtue ethics of Aristotle.
             </summary>
         </member>
         <member name="P:Lensophy.Resource.Shared.DoNotExceedMaxTokens">

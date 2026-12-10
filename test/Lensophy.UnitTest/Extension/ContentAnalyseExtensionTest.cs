@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using FluentAssertions;
 using Lensophy.Dto;
@@ -8,6 +9,26 @@ namespace Lensophy.UnitTest.Extension;
 
 public class ContentAnalyseExtensionTest
 {
+    [Theory]
+    [InlineData("en-US", "Aristotle's Virtue Ethics: use practical wisdom to find the mean between excess and deficiency")]
+    [InlineData("pt-BR", "Ética das virtudes de Aristóteles: use a sabedoria prática para encontrar o justo meio entre o excesso e a falta")]
+    [Trait("Extension", "ToPreparedPrompt")]
+    public void Extension_ContentAnalyse_ToPreparedPrompt_Should_IncludeLocalizedAristotleVirtue(string culture, string expected)
+    {
+        var originalCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+            var contentAnalyse = new ContentAnalyse("I disagree with your conclusion.", null);
+
+            contentAnalyse.ToPreparedPrompt().Should().Contain(expected);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = originalCulture;
+        }
+    }
+
     public static TheoryData<string> MessagesWithCharactersToEscape => new()
     {
         "Great post!\nThanks for sharing.",

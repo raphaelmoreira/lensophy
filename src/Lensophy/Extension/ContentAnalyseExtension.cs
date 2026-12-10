@@ -14,6 +14,7 @@ internal static class ContentAnalyseExtension
                              $"{Resource.Shared.SocratesVirtue} " +
                              $"{Resource.Shared.BuddhaVirtue} " +
                              $"{Resource.Shared.ConfuciusVirtue} " +
+                             $"{Resource.Shared.AristotleVirtue} " +
                              $"{Resource.Shared.SaitamaVirtue} " +
                              $"{Resource.Shared.RewriteMessage} " +
                              $"{string.Format(Resource.Shared.DoNotExceedMaxTokens, OpenAiConstant.MaxTokens)}";
