@@ -26,6 +26,19 @@ O exemplo acima é meramente ilustrativo e atua como uma sugestão de uso. Não 
 # Conceito
 Os princípios que guiam a API consideram o "Triplo Filtro" de Sócrates, o "Discurso Correto" de Buda, o "Discípulo Confiável" de Confúcio e a "Ética das Virtudes" de Aristóteles. Você pode saber mais sobre isso em [A Filosofia](https://raphaelmoreira.github.io/lensophy/articles/philosophy.html).
 
+## Seleção de filósofos
+
+A partir da versão 2.1.0, os quatro filósofos continuam ativos por padrão. Para usar um subconjunto na aplicação:
+
+```csharp
+builder.Services.AddLensophy(secret, options =>
+    options.Philosophers = Philosopher.Socrates | Philosopher.Aristotle);
+```
+
+Para substituir o padrão em uma mensagem, use `new ContentAnalyse(message, context) { Philosophers = Philosopher.Buddha }`.
+`null` mantém o padrão da aplicação; `Philosopher.All` usa todos. `Philosopher.None` e valores desconhecidos são rejeitados.
+A seleção afeta a reescrita, não a moderação.
+
 # Pra quê gastar tempo com isso?
 Lembrar às pessoas que, mesmo fisicamente distantes do interlocutor, o respeito deve ser mantido. Confira [Sui Generis](https://raphaelmoreira.github.io/lensophy/articles/sui-generis.html) se desejar ler mais sobre o assunto.
 

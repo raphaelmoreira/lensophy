@@ -1,4 +1,6 @@
-﻿namespace Lensophy.Dto;
+﻿using System.Text.Json.Serialization;
+
+namespace Lensophy.Dto;
 
 /// <summary>
 /// Structure of the content to be analyzed.
@@ -12,4 +14,11 @@
 /// <para><b>Possible result:</b> "Your opinion is valuable, but I personally prefer the older Indiana Jones movies."</para>
 /// <para><b>Possible result with no context:</b> "Your opinion is valid, but the old film productions were more preferred."</para>
 /// </example>
-public readonly record struct ContentAnalyse(string Message, string? Context);
+public readonly record struct ContentAnalyse(string Message, string? Context)
+{
+    /// <summary>
+    /// Overrides the default philosophical approaches for this message. Leave null to use the configured default.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Philosopher? Philosophers { get; init; }
+}

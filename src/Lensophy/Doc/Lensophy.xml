@@ -38,6 +38,11 @@
         <member name="P:Lensophy.Dto.ContentAnalyse.Context">
             <summary>The subject that should be taken into consideration during the response generation.</summary>
         </member>
+        <member name="P:Lensophy.Dto.ContentAnalyse.Philosophers">
+            <summary>
+            Overrides the default philosophical approaches for this message. Leave null to use the configured default.
+            </summary>
+        </member>
         <member name="T:Lensophy.Dto.ContentAnalysed">
             <summary>
             Structure of the content analyzed.
@@ -177,11 +182,12 @@
             Most capable GPT-3.5 model and optimized for chat at 1/10th the cost of text-davinci-003.
             </summary>
         </member>
-        <member name="M:Lensophy.Extension.ContentAnalyseExtension.ToPreparedPrompt(Lensophy.Dto.ContentAnalyse)">
+        <member name="M:Lensophy.Extension.ContentAnalyseExtension.ToPreparedPrompt(Lensophy.Dto.ContentAnalyse,Lensophy.Philosopher)">
             <summary>
             The prompt is generated around a series of preparations, ranging from context to philosophical teachings.
             </summary>
             <param name="contentAnalyse">The content to be analyzed.</param>
+            <param name="philosophers">The approaches to include in the prompt.</param>
             <returns>Prepare a properly suitable prompt.</returns>
         </member>
         <member name="T:Lensophy.Extension.EnumExtension">
@@ -222,6 +228,26 @@
             <param name="secret">The OpenAI secret.</param>
             <exception cref="T:System.ArgumentNullException">If <c>serviceCollection</c> or <c>secret</c> are null or empty.</exception>
         </member>
+        <member name="M:Lensophy.Extension.ServiceCollectionExtension.AddLensophy(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Action{Lensophy.LensophyOptions})">
+            <summary>
+            Adds the <see cref="T:Lensophy.LensophyService"/> with defaults for rewriting messages.
+            </summary>
+            <param name="serviceCollection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
+            <param name="secret">The OpenAI secret.</param>
+            <param name="configure">Configures the default philosophical approaches.</param>
+            <exception cref="T:System.ArgumentNullException">If any argument is null.</exception>
+            <exception cref="T:System.ArgumentException">If the configuration selects no philosophers or contains unknown flags.</exception>
+        </member>
+        <member name="T:Lensophy.LensophyOptions">
+            <summary>
+            Configures the default behavior of <see cref="T:Lensophy.LensophyService"/>.
+            </summary>
+        </member>
+        <member name="P:Lensophy.LensophyOptions.Philosophers">
+            <summary>
+            Gets or sets the default philosophical approaches for rewriting a message. Defaults to <see cref="F:Lensophy.Philosopher.All"/>.
+            </summary>
+        </member>
         <member name="T:Lensophy.LensophyService">
             <summary>
             Provides a service for message analysis, returning a gentle suggestion if the content is offensive in any way.
@@ -260,8 +286,10 @@
             <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive
             notice of cancellation.</param>
             <returns>The content already analyzed.</returns>
+            <remarks>The per-message philosopher selection overrides the configured default.</remarks>
             <exception cref="T:System.ArgumentNullException">In case of <c>contentAnalyse</c> or <c>contentAnalyse.Message</c>
             are null or empty.</exception>
+            <exception cref="T:System.ArgumentException">If the request selects no philosophers or contains unknown flags.</exception>
         </member>
         <member name="M:Lensophy.LensophyService.IsHarmful(Lensophy.Dto.ContentAnalyse)">
             <summary>
@@ -277,6 +305,29 @@
             </summary>
             <param name="contentAnalyse">The content to be analyzed.</param>
             <exception cref="T:System.ArgumentNullException">In case of <c>contentAnalyse</c> or <c>contentAnalyse.Message</c> are null or empty.</exception>
+        </member>
+        <member name="T:Lensophy.Philosopher">
+            <summary>
+            The philosophical approaches available for rewriting a message.
+            </summary>
+        </member>
+        <member name="F:Lensophy.Philosopher.None">
+            <summary>No approaches. Not a valid selection for rewriting.</summary>
+        </member>
+        <member name="F:Lensophy.Philosopher.Socrates">
+            <summary>Socrates's Triple Filter.</summary>
+        </member>
+        <member name="F:Lensophy.Philosopher.Buddha">
+            <summary>Buddha's Right Speech.</summary>
+        </member>
+        <member name="F:Lensophy.Philosopher.Confucius">
+            <summary>Confucius's Trusted Disciple.</summary>
+        </member>
+        <member name="F:Lensophy.Philosopher.Aristotle">
+            <summary>Aristotle's Virtue Ethics.</summary>
+        </member>
+        <member name="F:Lensophy.Philosopher.All">
+            <summary>All available approaches.</summary>
         </member>
         <member name="T:Lensophy.Resource.Shared">
             <summary>

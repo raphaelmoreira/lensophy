@@ -7,6 +7,7 @@ namespace Lensophy;
 public sealed class LensophyService
 {
     private readonly HttpClient _httpClient;
+    private readonly Philosopher _philosophers;
     private const string ApplicationJsonMediaTypeRequest = "application/json";
     private const string AcceptHeaderRequest = "Accept";
     private const string OpenAiApiBaseUrl = "https://api.openai.com/v1/";
@@ -25,7 +26,7 @@ public sealed class LensophyService
     /// </para>
     /// <para>
     /// Therefore, avoid instantiating <see cref="LensophyService"/> directly, with a <c>new HttpClient()</c>. Consider
-    /// register the dependency with <see cref="ServiceCollectionExtension.AddLensophy"/> extension, unless
+    /// register the dependency with <see cref="ServiceCollectionExtension.AddLensophy(IServiceCollection, string)"/> extension, unless
     /// you know how to use <see cref="IHttpClientFactory"/> properly.
     /// </para>
     /// <para>For curiosity, even when wrapped in a <c>using</c> scope, you may not have control over when the <see cref="HttpClient"/> is
@@ -33,11 +34,16 @@ public sealed class LensophyService
     /// <a href="https://learn.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests#issues-with-the-original-httpclient-class-available-in-net">more instances</a>
     /// than the Garbage Collector can release, resulting in a <see cref="SocketException"/> issue.</para>
     /// </remarks>
-    public LensophyService(HttpClient httpClient)
+    public LensophyService(HttpClient httpClient) : this(httpClient, Philosopher.All)
+    {
+    }
+
+    internal LensophyService(HttpClient httpClient, Philosopher philosophers)
     {
         ArgumentNullException.ThrowIfNull(httpClient);
         
         _httpClient = httpClient;
+        _philosophers = philosophers;
         _httpClient.BaseAddress = new Uri(OpenAiApiBaseUrl);
         _httpClient.DefaultRequestHeaders.Add(AcceptHeaderRequest, ApplicationJsonMediaTypeRequest);
     }
@@ -53,11 +59,15 @@ public sealed class LensophyService
     /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive
     /// notice of cancellation.</param>
     /// <returns>The content already analyzed.</returns>
+    /// <remarks>The per-message philosopher selection overrides the configured default.</remarks>
     /// <exception cref="ArgumentNullException">In case of <c>contentAnalyse</c> or <c>contentAnalyse.Message</c>
     /// are null or empty.</exception>
+    /// <exception cref="ArgumentException">If the request selects no philosophers or contains unknown flags.</exception>
     public async Task<ContentAnalysed> AnalyseAsync(ContentAnalyse contentAnalyse, CancellationToken cancellationToken)
     {
         EnsureContract(contentAnalyse);
+        var philosophers = contentAnalyse.Philosophers ?? _philosophers;
+        PhilosopherCatalog.EnsureValidSelection(philosophers, nameof(ContentAnalyse.Philosophers));
         
         var moderationResponse = await IsHarmful(contentAnalyse);
         
@@ -71,7 +81,7 @@ public sealed class LensophyService
             return new ContentAnalysed(noChanges, false, errorMessage);
         }
         
-        var data = contentAnalyse.ToPreparedPrompt().ToCompletionChatRequest();
+        var data = contentAnalyse.ToPreparedPrompt(philosophers).ToCompletionChatRequest();
         var content = new StringContent(data, Encoding.UTF8, ApplicationJsonMediaTypeRequest);
         var responseMessage = 
             await _httpClient.PostAsync("chat/completions", content, cancellationToken);

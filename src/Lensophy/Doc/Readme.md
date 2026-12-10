@@ -8,7 +8,7 @@ An [OpenAI account](https://platform.openai.com/signup) is required to use it
 Installing the package with the last version.
 
 ```ps
-dotnet add package Lensophy --version 2.0.0
+dotnet add package Lensophy --version 2.1.0
 ```
 
 In your `appSettings.json`, add the following configuration:
@@ -38,6 +38,28 @@ var builder = WebApplication.CreateBuilder(args);
 var secret = builder.Configuration.GetSection("OpenAiConfig:secret").Value;
 builder.Services.AddLensophy(secret);
 ```
+
+By default, Lensophy uses all four philosophers. To use a subset for the application:
+
+```csharp
+using Lensophy;
+using Lensophy.Dto;
+using Lensophy.Extension;
+
+// During service registration:
+builder.Services.AddLensophy(secret, options =>
+    options.Philosophers = Philosopher.Socrates | Philosopher.Aristotle);
+
+// For an individual request:
+var content = new ContentAnalyse("I disagree with your conclusion.", null)
+{
+    Philosophers = Philosopher.Buddha
+};
+```
+
+The request selection replaces the application default; `null` uses that default.
+Use `Philosopher.All` to restore all four for a request. `Philosopher.None` and unknown flags are rejected.
+This setting affects the rewrite suggestion, not moderation.
 
 In the `SampleController` (or where you need it), inject the dependency:
 

@@ -29,6 +29,9 @@
     <data name="ConsideringFollowingVirtues" xml:space="preserve">
         <value>Considerando as seguintes virtudes:</value>
     </data>
+    <data name="ConsideringSelectedVirtues" xml:space="preserve">
+        <value>Considerando as seguintes virtudes:</value>
+    </data>
     <data name="DoNotExceedMaxTokens" xml:space="preserve">
         <value>Elabore a resposta sem exceder o limite de `{0}` tokens da Api.</value>
     </data>
