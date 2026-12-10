@@ -11,6 +11,7 @@
 
     <ItemGroup Label="Packages">
         <PackageReference Include="FluentAssertions" Version="8.2.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
         <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.16" />
         <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.16" />
         <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
@@ -40,6 +41,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\..\src\Lensophy.ExampleApi\Lensophy.ExampleApi.csproj" />
       <ProjectReference Include="..\..\src\Lensophy\Lensophy.csproj" />
     </ItemGroup>
 </Project>
