@@ -33,13 +33,6 @@ public class JsonSerializerBenchmark
     }
     
     [Benchmark]
-    public string WhyDidntYouUseNewtonsoft()
-    {
-        var serialize = Newtonsoft.Json.JsonConvert.SerializeObject(_completionChatRequest);
-        return serialize;
-    }
-    
-    [Benchmark]
     public string WhyDidntYouUseNative()
     {
         var serialize = System.Text.Json.JsonSerializer.Serialize(_completionChatRequest);
