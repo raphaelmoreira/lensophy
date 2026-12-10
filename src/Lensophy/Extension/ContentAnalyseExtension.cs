@@ -29,9 +29,8 @@ internal static class ContentAnalyseExtension
     
     internal static string ToModerationRequest(this ContentAnalyse contentAnalyse)
     {
-        var content = contentAnalyse.Message.Replace("\"", "'");
         var json = "{" +
-                   $"\"input\": \"{content}\"" +
+                   $"\"input\": {JsonSerializer.Serialize(contentAnalyse.Message)}" +
                    "}";
 
         return json;
@@ -39,13 +38,12 @@ internal static class ContentAnalyseExtension
 
     internal static string ToCompletionChatRequest(this string content)
     {
-        content = content.Replace("\"", "'");
         var json = "{" +
                    "\"max_tokens\": 256," +
                    "\"temperature\": 1, " +
                    "\"messages\": [" +
                    "{" +
-                   $"\"content\": \"{content}\"," +
+                   $"\"content\": {JsonSerializer.Serialize(content)}," +
                    "\"role\": \"user\"" +
                    "}" +
                    "]," +
