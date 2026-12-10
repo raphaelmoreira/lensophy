@@ -3,12 +3,56 @@ using System.Text.Json;
 using FluentAssertions;
 using Lensophy.Dto;
 using Lensophy.Extension;
+using Lensophy.Resource;
 using Xunit;
 
 namespace Lensophy.UnitTest.Extension;
 
 public class ContentAnalyseExtensionTest
 {
+    [Theory]
+    [InlineData("en-US", null)]
+    [InlineData("en-US", "Some context")]
+    [InlineData("pt-BR", null)]
+    [InlineData("pt-BR", "Algum contexto")]
+    [Trait("Extension", "ToPreparedPrompt")]
+    public void Extension_ContentAnalyse_ToPreparedPrompt_Should_PreserveTheOriginalPrompt(string culture, string? context)
+    {
+        var originalCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+            var content = new ContentAnalyse("I disagree.", context);
+            var expected = $"{string.Format(Shared.AnalyseTheMessage, content.Message)} " +
+                           $"{Shared.ConsideringFollowingVirtues} " +
+                           $"{Shared.SocratesVirtue} {Shared.BuddhaVirtue} {Shared.ConfuciusVirtue} {Shared.AristotleVirtue} " +
+                           $"{Shared.SaitamaVirtue} {Shared.RewriteMessage} " +
+                           $"{string.Format(Shared.DoNotExceedMaxTokens, 256)}";
+            if (context is not null)
+            {
+                expected = $"{string.Format(Shared.ConsideringFollowingContext, context)} {expected}";
+            }
+
+            content.ToPreparedPrompt().Should().Be(expected);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = originalCulture;
+        }
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("pt-BR")]
+    public void PhilosopherCatalog_Should_HaveLocalizedTextForEveryEntry(string culture)
+    {
+        var resources = new System.Resources.ResourceManager(typeof(Shared))
+            .GetResourceSet(CultureInfo.GetCultureInfo(culture), true, false);
+        resources.Should().NotBeNull();
+        PhilosopherCatalog.Entries.Should().NotBeEmpty().And.OnlyContain(entry =>
+            !string.IsNullOrWhiteSpace(resources!.GetString(entry.ResourceKey)));
+    }
+
     [Theory]
     [InlineData("en-US", "Aristotle's Virtue Ethics: use practical wisdom to find the mean between excess and deficiency")]
     [InlineData("pt-BR", "Ética das virtudes de Aristóteles: use a sabedoria prática para encontrar o justo meio entre o excesso e a falta")]
